@@ -152,6 +152,14 @@ Accent colors should be used intentionally.
 
 Most pages should rely primarily on neutral tones.
 
+## Color Mode
+
+Golf Guns & Guitars launches with a single, carefully designed light theme.
+
+Dark mode is intentionally excluded from Version 1 to preserve editorial consistency, avoid introducing an unapproved secondary palette, and limit additional design, accessibility, and testing complexity.
+
+Dark mode may be evaluated in a future design phase, but it must not be inferred automatically from the operating system or implemented without an approved design specification.
+
 ---
 
 # Photography
@@ -299,6 +307,16 @@ Avoid introducing one-off visual styles.
 
 Consistency builds familiarity.
 
+---
+## Section Rhythm
+
+Major page sections use the following responsive vertical spacing:
+
+- Mobile: 48px
+- Tablet: 64px
+- Desktop: 80px
+
+Components may use smaller internal spacing values, but top-level page sections should follow this shared rhythm unless a documented page specification explicitly requires otherwise.
 ---
 
 # Design Review Checklist

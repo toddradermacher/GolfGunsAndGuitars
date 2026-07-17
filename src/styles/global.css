@@ -1,0 +1,107 @@
+@import "tailwindcss" source("../");
+
+/*
+  Design tokens — Modern Heritage.
+  Source of truth: docs/design-system.md, docs/article-page.md, docs/navigation.md.
+  Do not add tokens here that aren't documented in those files.
+*/
+@theme {
+	/* Color */
+	--color-paper: #f8f4eb;
+	--color-paper-2: #f1ebdd;
+	--color-ink: #2a241c;
+	--color-ink-soft: #5b5546;
+	--color-stone: #726b5c;
+	--color-moss: #47543f;
+	--color-brass: #a6813f;
+	--color-brass-text: #7a5e2a;
+	--color-brass-soft: #c9ac72;
+	--color-walnut: #4a331f;
+	--color-rule: #e4dbc7;
+
+	/* Typography: font families */
+	--font-serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif;
+	--font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+
+	/* Typography: type scale (docs/article-page.md § Typography Hierarchy) */
+	--text-title: clamp(2.125rem, 5vw, 3.375rem); /* 34px – 54px */
+	--text-title--line-height: 1.08;
+	--text-deck: clamp(1.125rem, 2vw, 1.3125rem); /* 18px – 21px */
+	--text-deck--line-height: 1.5;
+	--text-heading: clamp(1.5rem, 2.6vw, 1.875rem); /* 24px – 30px */
+	--text-heading--line-height: 1.2;
+	--text-pull-quote: clamp(1.5rem, 2.6vw, 1.875rem); /* 24px – 30px */
+	--text-pull-quote--line-height: 1.35;
+	--text-body: 1.0625rem; /* 17px, mobile-first base */
+	--text-body--line-height: 1.75;
+	--text-body-lg: 1.1875rem; /* 19px, applied at the `content` breakpoint */
+	--text-body-lg--line-height: 1.8;
+	--text-callout-body: 1.03125rem; /* 16.5px */
+	--text-callout-body--line-height: 1.65;
+	--text-micro: 0.8125rem; /* 13px — captions and byline/meta share this size; color differs by use */
+	--text-micro--line-height: 1.4;
+	--text-eyebrow: 0.71875rem; /* 11.5px — Waypoint label */
+	--text-eyebrow--line-height: 1;
+
+	/* Typography: letter-spacing */
+	--tracking-label: 0.14em; /* Waypoint label tracking, consistent everywhere it appears */
+
+	/* Spacing: rhythm and gutters (docs/article-page.md § Spacing System) */
+	--spacing-gutter: 2rem; /* 32px — page-edge padding at all widths */
+	--spacing-rhythm-section: 5rem; /* 80px — space between major sections, desktop */
+	--spacing-rhythm-section-sm: 3.5rem; /* 56px — space between major sections, mobile */
+	--spacing-rhythm-para: 1.375rem; /* 22px — space between prose paragraphs */
+	--spacing-article-bottom: 5.5rem; /* 88px — article bottom padding before Related Stories */
+
+	/* Content container widths (docs/article-page.md § Spacing System) */
+	--container-*: initial;
+	--container-wrap: 72.5rem; /* 1160px — global page wrap, every page */
+	--container-measure: 42.5rem; /* 680px — prose column */
+	--container-breakout: 58.75rem; /* 940px — pull quotes, callouts, tables, panels */
+	--container-full-breakout: 73.75rem; /* 1180px — full-bleed inline photography */
+
+	/* Breakpoints (docs/article-page.md § Responsive Behavior, docs/navigation.md) */
+	--breakpoint-*: initial;
+	--breakpoint-content: 700px; /* mobile → desktop: type scale, section rhythm, single-column collapse */
+	--breakpoint-grid: 860px; /* multi-column grids collapse below this */
+	--breakpoint-nav: 880px; /* full primary navigation appears at and above this width */
+
+	/* Border radius — deliberately minimal; nothing in the approved design uses rounded corners
+	   beyond these three cases (buttons, circular avatars, pill-shaped chips). */
+	--radius-*: initial;
+	--radius-none: 0;
+	--radius-sm: 2px;
+	--radius-full: 9999px;
+}
+
+@layer base {
+	html {
+		color-scheme: light;
+	}
+
+	body {
+		@apply bg-paper text-ink font-sans antialiased;
+		line-height: 1.55;
+	}
+
+	a {
+		color: inherit;
+		text-decoration: none;
+	}
+
+	:focus-visible {
+		outline: 2px solid var(--color-moss);
+		outline-offset: 3px;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		*,
+		*::before,
+		*::after {
+			animation-duration: 0.01ms !important;
+			animation-iteration-count: 1 !important;
+			transition-duration: 0.01ms !important;
+			scroll-behavior: auto !important;
+		}
+	}
+}

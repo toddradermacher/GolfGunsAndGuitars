@@ -19,7 +19,7 @@ Install and configure Tailwind CSS. Port the design tokens from the mockups (`--
 *Verify:* a throwaway test page renders the paper background and both font stacks correctly.
 
 **2. `feature/global-layout`**
-`BaseLayout.astro` — `<html>`, `<head>` (meta, title, OG placeholders, favicon), global CSS reset, `<slot />`. No header/footer yet.
+`Layout.astro` — `<html>`, `<head>` (meta, title, OG placeholders, favicon), global CSS reset, `<slot />`. No header/footer yet.
 *Verify:* `index.astro` renders through the layout with no visual regressions from a blank page.
 
 **3. `feature/skip-link-and-landmarks`**
@@ -46,7 +46,7 @@ Install and configure Tailwind CSS. Port the design tokens from the mockups (`--
 *Verify:* matches mockup at all three grid breakpoints (4-col / 2-col).
 
 **8. `feature/sticky-header-rule`**
-Add the `sticky` prop to `Header`/`BaseLayout` and apply it per `docs/navigation.md`'s rule (sticky everywhere except `ArticleLayout`).
+Add the `sticky` prop to `Header`/`Layout` and apply it per `docs/navigation.md`'s rule (sticky everywhere except `ArticleLayout`).
 
 ---
 
@@ -147,4 +147,4 @@ Real image optimization audit (replacing every gradient placeholder with `astro:
 
 # Sequencing Rationale
 
-Foundation and Navigation (Stages 0–1) come first because every later page depends on `BaseLayout` and `Header`/`Footer` existing — building the homepage first would mean rebuilding its chrome once navigation is formalized. Content Collections (Stage 2) come before any content-driven component so components are built against real typed data from the start rather than retrofitted, which was called out as a risk in `docs/article-page.md`. Homepage before Article Page (Stages 3–4) because the Homepage's components (`Hero`, `StoryCard`, `StoryList`) are reused inside the Article Page (`ContinueReading`), not the other way around. Everything in Stage 5 depends on Stage 4's content model and component patterns being settled. Stage 6 is explicitly last — search, SEO, and performance passes are strongest when there's a whole site to search, index, and measure.
+Foundation and Navigation (Stages 0–1) come first because every later page depends on `Layout` and `Header`/`Footer` existing — building the homepage first would mean rebuilding its chrome once navigation is formalized. Content Collections (Stage 2) come before any content-driven component so components are built against real typed data from the start rather than retrofitted, which was called out as a risk in `docs/article-page.md`. Homepage before Article Page (Stages 3–4) because the Homepage's components (`Hero`, `StoryCard`, `StoryList`) are reused inside the Article Page (`ContinueReading`), not the other way around. Everything in Stage 5 depends on Stage 4's content model and component patterns being settled. Stage 6 is explicitly last — search, SEO, and performance passes are strongest when there's a whole site to search, index, and measure.

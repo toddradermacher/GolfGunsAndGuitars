@@ -1,0 +1,57 @@
+---
+import "../styles/global.css";
+import SkipLink from "../components/navigation/SkipLink.astro";
+
+interface Props {
+	title: string;
+	description: string;
+	ogImage?: string;
+	mainId?: string;
+	skipLinkLabel?: string;
+}
+
+const {
+	title,
+	description,
+	ogImage,
+	mainId = "main-content",
+	skipLinkLabel = "Skip to main content",
+} = Astro.props;
+
+const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin);
+const ogImageURL = ogImage ? new URL(ogImage, Astro.url.origin) : undefined;
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<link rel="canonical" href={canonicalURL} />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" />
+		<meta name="generator" content={Astro.generator} />
+
+		<title>{title}</title>
+		<meta name="description" content={description} />
+
+		<meta property="og:type" content="website" />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:url" content={canonicalURL} />
+		{ogImageURL && <meta property="og:image" content={ogImageURL} />}
+
+		<meta name="twitter:card" content={ogImageURL ? "summary_large_image" : "summary"} />
+		<meta name="twitter:title" content={title} />
+		<meta name="twitter:description" content={description} />
+		{ogImageURL && <meta name="twitter:image" content={ogImageURL} />}
+	</head>
+	<body>
+		<SkipLink target={mainId} label={skipLinkLabel} />
+		<slot name="header" />
+		<main id={mainId}>
+			<slot />
+		</main>
+		<slot name="footer" />
+	</body>
+</html>

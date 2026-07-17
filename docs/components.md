@@ -103,14 +103,14 @@ The Homepage's "Field Notes" section (a grid of quote cards attributed to staff,
 **Accessibility:** `<footer>` landmark; link columns as `<nav aria-label="...">` + `<ul>`.
 **Filename:** `src/components/layout/Footer.astro`
 
-## BaseLayout
+## Layout
 **Purpose:** The page shell — `<html>`, `<head>` (meta, OG tags, title, favicon), skip link, Header, `<main>` slot, Footer.
 **Props:** `title: string`, `description: string`, `ogImage?: string`, `activeSection?: string`, `stickyHeader?: boolean`
-**Filename:** `src/layouts/BaseLayout.astro`
+**Filename:** `src/layouts/Layout.astro`
 
 ## ArticleLayout
-**Purpose:** Extends BaseLayout with the article-specific behavior: non-sticky header, "Skip to article" instead of "Skip to main content."
-**Props:** extends BaseLayout props plus article frontmatter (see Content Collection note in `docs/implementation-plan.md`)
+**Purpose:** Extends Layout with the article-specific behavior: non-sticky header, "Skip to article" instead of "Skip to main content."
+**Props:** extends Layout props plus article frontmatter (see Content Collection note in `docs/implementation-plan.md`)
 **Filename:** `src/layouts/ArticleLayout.astro`
 
 ---
