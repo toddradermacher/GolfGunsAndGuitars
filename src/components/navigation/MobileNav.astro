@@ -1,0 +1,107 @@
+---
+import Navigation, { type NavLink } from "./Navigation.astro";
+import Button from "../ui/Button.astro";
+
+interface Props {
+	links: NavLink[];
+	activeSection?: string;
+}
+
+const { links, activeSection } = Astro.props;
+const panelId = "mobile-nav-panel";
+---
+
+<button
+	type="button"
+	id="mobile-nav-toggle"
+	aria-expanded="false"
+	aria-controls={panelId}
+	class="text-[0.8125rem] font-semibold uppercase tracking-[0.06em] text-ink-soft"
+>
+	Menu
+</button>
+
+<div id={panelId} hidden class="fixed inset-0 z-20 flex flex-col overflow-y-auto bg-paper">
+	<div class="flex items-center justify-between border-b border-rule px-gutter py-[26px]">
+		<span class="font-serif text-[1.3125rem] text-ink">Menu</span>
+		<button
+			type="button"
+			id="mobile-nav-close"
+			class="text-[0.8125rem] font-semibold uppercase tracking-[0.06em] text-ink-soft"
+		>
+			Close
+		</button>
+	</div>
+
+	<Navigation links={links} activeSection={activeSection} orientation="vertical" />
+
+	<div class="mt-auto flex flex-col items-start gap-4 border-t border-rule px-gutter py-6">
+		<a
+			href="/discover"
+			aria-current={activeSection === "Search" ? "page" : undefined}
+			class="text-[0.8125rem] text-ink-soft">Search</a
+		>
+		<Button href="/subscribe" label="Subscribe" />
+	</div>
+</div>
+
+<script>
+	const toggle = document.getElementById("mobile-nav-toggle");
+	const closeButton = document.getElementById("mobile-nav-close");
+	const panel = document.getElementById("mobile-nav-panel");
+
+	if (toggle && closeButton && panel) {
+		let lastFocused: HTMLElement | null = null;
+
+		const getFocusable = (): HTMLElement[] =>
+			Array.from(
+				panel.querySelectorAll<HTMLElement>(
+					'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
+				),
+			);
+
+		const onKeydown = (event: KeyboardEvent) => {
+			if (event.key === "Escape") {
+				event.preventDefault();
+				closePanel();
+				return;
+			}
+
+			if (event.key !== "Tab") return;
+
+			const focusable = getFocusable();
+			if (focusable.length === 0) return;
+
+			const first = focusable[0];
+			const last = focusable[focusable.length - 1];
+
+			if (event.shiftKey && document.activeElement === first) {
+				event.preventDefault();
+				last.focus();
+			} else if (!event.shiftKey && document.activeElement === last) {
+				event.preventDefault();
+				first.focus();
+			}
+		};
+
+		const openPanel = () => {
+			lastFocused = document.activeElement as HTMLElement;
+			panel.hidden = false;
+			toggle.setAttribute("aria-expanded", "true");
+			document.body.style.overflow = "hidden";
+			closeButton.focus();
+			document.addEventListener("keydown", onKeydown);
+		};
+
+		const closePanel = () => {
+			panel.hidden = true;
+			toggle.setAttribute("aria-expanded", "false");
+			document.body.style.overflow = "";
+			document.removeEventListener("keydown", onKeydown);
+			(lastFocused ?? toggle).focus();
+		};
+
+		toggle.addEventListener("click", openPanel);
+		closeButton.addEventListener("click", closePanel);
+	}
+</script>

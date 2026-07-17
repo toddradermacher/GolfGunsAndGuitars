@@ -1,0 +1,40 @@
+---
+export interface NavLink {
+	label: string;
+	href: string;
+}
+
+interface Props {
+	links: NavLink[];
+	activeSection?: string;
+	orientation?: "horizontal" | "vertical";
+}
+
+const { links, activeSection, orientation = "horizontal" } = Astro.props;
+const isVertical = orientation === "vertical";
+---
+
+<nav aria-label="Primary" class={isVertical ? "flex flex-col" : "flex gap-[34px]"}>
+	{
+		links.map((link) => {
+			const isActive = link.label === activeSection;
+			return (
+				<a
+					href={link.href}
+					aria-current={isActive ? "page" : undefined}
+					class:list={[
+						"text-ink-soft hover:text-moss",
+						isVertical
+							? "border-t border-rule px-gutter py-4 text-[1rem] first:border-t-0"
+							: [
+									"border-b border-transparent pb-[3px] text-[0.8125rem] tracking-[0.06em]",
+									isActive && "border-b-brass text-ink",
+								],
+					]}
+				>
+					{link.label}
+				</a>
+			);
+		})
+	}
+</nav>

@@ -70,7 +70,7 @@ Headings use `text-wrap: balance` so multi-line titles and pull quotes never end
 | `--measure` | 680px | Prose column width |
 | `--breakout` | 940px | Width for pull quotes, callouts, tables, panels |
 | Full breakout | 1180px | Width for full-bleed inline photography |
-| Section rhythm | 80px top padding (56px mobile) | Space between major page sections |
+| Section rhythm | 48px mobile / 64px tablet / 80px desktop | Space between major page sections — see `docs/design-system.md` § Section Rhythm, which supersedes the two-tier value this row originally listed |
 | Paragraph rhythm | 22px gap | Space between consecutive prose blocks |
 | Article bottom padding | 88px | Breathing room before Related Stories |
 

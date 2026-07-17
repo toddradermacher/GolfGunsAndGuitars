@@ -1,6 +1,8 @@
 ---
 import "../styles/global.css";
 import SkipLink from "../components/navigation/SkipLink.astro";
+import Header from "../components/layout/Header.astro";
+import Footer from "../components/layout/Footer.astro";
 
 interface Props {
 	title: string;
@@ -8,6 +10,8 @@ interface Props {
 	ogImage?: string;
 	mainId?: string;
 	skipLinkLabel?: string;
+	activeSection?: string;
+	stickyHeader?: boolean;
 }
 
 const {
@@ -16,6 +20,8 @@ const {
 	ogImage,
 	mainId = "main-content",
 	skipLinkLabel = "Skip to main content",
+	activeSection,
+	stickyHeader = true,
 } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin);
@@ -48,10 +54,10 @@ const ogImageURL = ogImage ? new URL(ogImage, Astro.url.origin) : undefined;
 	</head>
 	<body>
 		<SkipLink target={mainId} label={skipLinkLabel} />
-		<slot name="header" />
+		<Header activeSection={activeSection} sticky={stickyHeader} />
 		<main id={mainId}>
 			<slot />
 		</main>
-		<slot name="footer" />
+		<Footer />
 	</body>
 </html>
