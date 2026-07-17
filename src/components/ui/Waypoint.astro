@@ -1,0 +1,15 @@
+---
+interface Props {
+	label: string;
+}
+
+const { label } = Astro.props;
+---
+
+<span
+	class="inline-flex items-center gap-[9px] before:h-[5px] before:w-[5px] before:flex-shrink-0 before:rounded-full before:bg-brass before:content-[''] after:h-px after:w-[26px] after:flex-shrink-0 after:bg-brass after:content-['']"
+>
+	<span class="whitespace-nowrap text-eyebrow font-semibold uppercase tracking-label text-ink-soft">
+		{label}
+	</span>
+</span>

@@ -46,10 +46,11 @@
 	/* Typography: letter-spacing */
 	--tracking-label: 0.14em; /* Waypoint label tracking, consistent everywhere it appears */
 
-	/* Spacing: rhythm and gutters (docs/article-page.md § Spacing System) */
+	/* Spacing: rhythm and gutters (docs/design-system.md § Section Rhythm) */
 	--spacing-gutter: 2rem; /* 32px — page-edge padding at all widths */
-	--spacing-rhythm-section: 5rem; /* 80px — space between major sections, desktop */
-	--spacing-rhythm-section-sm: 3.5rem; /* 56px — space between major sections, mobile */
+	--spacing-rhythm-section-sm: 3rem; /* 48px — major page sections, mobile (below `content`) */
+	--spacing-rhythm-section-md: 4rem; /* 64px — major page sections, tablet (`content` to `grid`) */
+	--spacing-rhythm-section: 5rem; /* 80px — major page sections, desktop (`grid` and up) */
 	--spacing-rhythm-para: 1.375rem; /* 22px — space between prose paragraphs */
 	--spacing-article-bottom: 5.5rem; /* 88px — article bottom padding before Related Stories */
 
@@ -82,6 +83,7 @@
 	body {
 		@apply bg-paper text-ink font-sans antialiased;
 		line-height: 1.55;
+		overflow-x: hidden;
 	}
 
 	a {

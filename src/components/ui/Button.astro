@@ -1,0 +1,24 @@
+---
+interface Props {
+	label: string;
+	href?: string;
+	type?: "submit";
+}
+
+const { label, href, type } = Astro.props;
+
+const classes =
+	"inline-block whitespace-nowrap rounded-sm bg-moss px-[1.125rem] py-2.5 text-[0.78125rem] font-semibold uppercase tracking-[0.08em] text-paper hover:bg-ink";
+---
+
+{
+	href ? (
+		<a href={href} class={classes}>
+			{label}
+		</a>
+	) : (
+		<button type={type ?? "button"} class={classes}>
+			{label}
+		</button>
+	)
+}

@@ -1,0 +1,41 @@
+---
+import WordMark from "../ui/WordMark.astro";
+import Navigation, { type NavLink } from "../navigation/Navigation.astro";
+import Button from "../ui/Button.astro";
+import MobileNav from "../navigation/MobileNav.astro";
+
+const PRIMARY_LINKS: NavLink[] = [
+	{ label: "Golf", href: "/golf" },
+	{ label: "Guns & Hunting", href: "/guns" },
+	{ label: "Guitars", href: "/guitars" },
+	{ label: "Gear", href: "/gear" },
+	{ label: "Field Notes", href: "/field-notes" },
+];
+
+interface Props {
+	activeSection?: string;
+	sticky?: boolean;
+}
+
+const { activeSection, sticky = true } = Astro.props;
+---
+
+<header class:list={["border-b border-rule bg-paper py-[26px]", sticky && "sticky top-0 z-10"]}>
+	<div class="mx-auto flex max-w-wrap items-center justify-between gap-6 px-gutter">
+		<WordMark />
+
+		<div class="hidden items-center gap-[26px] nav:flex">
+			<Navigation links={PRIMARY_LINKS} activeSection={activeSection} />
+			<a
+				href="/discover"
+				aria-current={activeSection === "Search" ? "page" : undefined}
+				class="text-[0.8125rem] text-ink-soft hover:text-moss">Search</a
+			>
+			<Button href="/subscribe" label="Subscribe" />
+		</div>
+
+		<div class="nav:hidden">
+			<MobileNav links={PRIMARY_LINKS} activeSection={activeSection} />
+		</div>
+	</div>
+</header>
